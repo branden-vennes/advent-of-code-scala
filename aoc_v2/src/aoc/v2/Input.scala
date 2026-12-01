@@ -9,7 +9,8 @@ import fs2.io.file.Files
 import fs2.io.file.Path
 import fs2.text
 
-final case class Input(hash: Stream[IO, String], contents: Stream[IO, String])
+final case class Input(hash: Stream[IO, String], contents: Stream[IO, String]):
+    def compileContents: IO[String] = contents.compile.string
 
 object Input:
     val read: Pipe[IO, Path, Input] = stream =>
