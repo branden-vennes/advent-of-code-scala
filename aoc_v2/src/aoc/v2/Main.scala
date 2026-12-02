@@ -1,6 +1,7 @@
 package aoc.v2
 
 import aoc.v2.years.y26.d01.Day01
+import aoc.v2.years.y26.d02.Day02
 import cats.effect.ExitCode
 import cats.effect.IO
 import cats.implicits._
@@ -46,11 +47,15 @@ object Main extends CommandIOApp(
     val day2601 =
         Stream.emit(rootInputDir / "26" / "01.txt").through(Day01.solve)
 
+    val day2602 =
+        Stream.emit(rootInputDir / "26" / "02.txt").through(Day02.solve)
+
     override def main: Opts[IO[ExitCode]] =
         args
             .map: (year, day) =>
                 IO.println(s"Running $year$day") >>
                     ((year, day) match
                     case ("26", "01") => compileProblem(day2601)
+                    case ("26", "02") => compileProblem(day2602)
                     case _            => IO.println("Unknown year/day combo."))
             .map(_.as(ExitCode.Success))
